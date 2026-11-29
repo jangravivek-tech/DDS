@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI-Based Driver Drowsiness Detection System - Capstone Project Report</title>
+<style>
+    @page {
+        size: A4;
+        margin: 25mm 20mm 25mm 20mm;
+        @bottom-right {
+            content: counter(page);
+        }
+    }
+    
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt;
+        line-height: 1.6;
+        color: #111;
+        text-align: justify;
+    }
+
+    .page-break {
+        page-break-before: always;
+        break-before: page;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #0d233a;
+        margin-top: 1.2em;
+        margin-bottom: 0.5em;
+    }
+
+    h1 {
+        font-size: 20pt;
+        text-align: center;
+        border-bottom: 2px solid #0d233a;
+        padding-bottom: 6px;
+        margin-top: 0;
+    }
+
+    h2 {
+        font-size: 15pt;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 4px;
+    }
+
+    h3 {
+        font-size: 13pt;
+    }
+
+    h4 {
+        font-size: 11pt;
+        font-style: italic;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0;
+        font-size: 10.5pt;
+    }
+
+    th, td {
+        border: 1px solid #444;
+        padding: 7px 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f0f4f8;
+        font-weight: bold;
+        color: #102a43;
+    }
+
+    tr:nth-child(even) {
+        background-color: #fafbfc;
+    }
+
+    pre, code {
+        font-family: Consolas, 'Courier New', Courier, monospace;
+        background-color: #f4f5f7;
+    }
+
+    pre {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 9pt;
+        overflow-x: auto;
+        line-height: 1.3;
+    }
+
+    blockquote {
+        border-left: 4px solid #1e88e5;
+        padding-left: 12px;
+        color: #444;
+        margin: 15px 0;
+        font-style: italic;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background: #ccc;
+        margin: 20px 0;
+    }
+
+    img {
+        display: block;
+        max-width: 96%;
+        height: auto;
+        margin: 14px auto;
+    }
+
+    .title-page {
+        text-align: center;
+        margin-top: 30px;
+    }
+</style>
+</head>
+<body>
+<div align="center">
+  <p style="font-size: 16pt; margin: 0;">A</p>
+  <h1 style="border: none; margin: 6px 0; font-size: 20pt;">Capstone Project Report</h1>
+  <p style="font-size: 16pt; margin: 4px 0;">On</p>
+  <h1 style="border: none; margin: 6px 0; font-size: 20pt;">Driver Drowsiness Detection System</h1>
+  <p style="font-size: 14pt; margin: 14px 0 6px 0;">Submitted during III semester in partial fulfilment of the requirements for the award of degree of</p>
+  <p style="font-size: 18pt; font-weight: bold; margin: 4px 0;">Bachelor of Technology</p>
+  <p style="font-size: 16pt; margin: 4px 0;">in</p>
+  <p style="font-size: 18pt; font-weight: bold; margin: 4px 0;">Robotics &amp; Artificial Intelligence</p>
+  <p style="font-size: 16pt; margin: 10px 0 4px 0;">by</p>
+  <p style="font-size: 18pt; font-weight: bold; margin: 4px 0;">Prateek (25001020022)</p>
+  <p style="font-size: 16pt; margin: 12px 0 4px 0;">Under supervision of</p>
+  <p style="font-size: 18pt; font-weight: bold; margin: 4px 0 14px 0;">Dr. Bhaskar Nagar</p>
+  <img src="assets/report_figures/ymca_logo.jpeg" alt="J.C. Bose UST YMCA Logo" width="160"/>
+  <p style="font-size: 14pt; font-weight: bold; margin: 12px 0 2px 0;">Department of Mechanical Engineering</p>
+  <p style="font-size: 14pt; font-weight: bold; margin: 2px 0;">FACULTY OF Robotics &amp; Artificial Intelligence</p>
+  <p style="font-size: 14pt; font-weight: bold; margin: 2px 0;">J.C. Bose University of Science &amp; Technology, YMCA</p>
+  <p style="font-size: 14pt; font-weight: bold; margin: 2px 0;">Faridabad – 121006</p>
+  <p style="font-size: 14pt; font-weight: bold; margin: 6px 0;">July-Dec 2026</p>
+</div>
+<hr />
+<div class="page-break"></div>
+<h2>CANDIDATE’S DECLARATION</h2>
+<p>I hereby certify that the work which is being presented in this Project titled <strong>“Driver Drowsiness Detection System”</strong> in fulfilment of the requirements for the degree of <strong>Bachelor of Technology in Robotics &amp; Artificial Intelligence</strong> and submitted to <strong>“J.C. Bose University of Science and Technology, YMCA, Faridabad”</strong>, is an authentic record of my own work carried out under the supervision of <strong>Dr. Bhaskar Nagar</strong>.</p>
+<p>The work contained in this project has not been submitted to any other University or Institute for the award of any degree or diploma by me.</p>
+<p><br><br><br></p>
+<div align="right">
+  <strong>Student’s Signature</strong><br>
+  <strong>Prateek (25001020022)</strong>
+</div>
+<hr />
+<div class="page-break"></div>
+<h2>CERTIFICATE</h2>
+<p>It is hereby certified that the project titled <strong>“Driver Drowsiness Detection System”</strong> submitted by <strong>Prateek (25001020022)</strong> of <strong>2nd Year (III Semester)</strong> to <strong>“J. C. Bose University of Science and Technology, YMCA, Faridabad”</strong> for the award of the degree of <strong>Bachelor of Technology in Robotics &amp; Artificial Intelligence</strong> is a record of a bonafide work carried out by him in the Project Lab – J.C. Bose University of Science and Technology, YMCA, Faridabad under my supervision as mentor for <strong>DEC-2026</strong> examination.</p>
+<p>In my opinion, the project has reached the standards of fulfilling the requirements of the regulations to the degree.</p>
+<p><br><br><br></p>
+<div align="right">
+  <strong>Dr. Bhaskar Nagar</strong><br>
+  <strong>(Mentor)</strong><br>
+  Department of Mechanical Engineering<br>
+  J.C. Bose University of Science &amp; Technology, YMCA, Faridabad
+</div>
+<hr />
+<div class="page-break"></div>
+<h2>ACKNOWLEDGEMENT</h2>
+<p>I have taken efforts in this project. However, it would not have been possible without the kind support and help of many individuals.</p>
+<p>I would like to extend my sincere thanks to all them. I am highly indebted to my mentor <strong>Dr. Bhaskar Nagar</strong> for their guidance and constant supervision as well as for providing necessary information regarding the project &amp; also for their support in completing the project.</p>
+<p>I would like to express my gratitude towards my parents &amp; members of <strong>J.C. Bose University of Science and Technology</strong> for their kind cooperation and encouragement which helped in the completion of this project. I would like to express my special gratitude and thanks to <strong>Department of Mechanical Engineering</strong> as well for their guidance.</p>
+<p><br><br><br></p>
+<div align="right">
+  <strong>Student’s Signature</strong><br>
+  <strong>Prateek (25001020022)</strong>
+</div>
+<hr />
+<div class="page-break"></div>
+<h2>TABLE OF CONTENTS</h2>
+<ul>
+<li><strong>Candidate’s Declaration</strong></li>
+<li><strong>Certificate</strong></li>
+<li><strong>Acknowledgement</strong></li>
+<li><strong>List of Figures</strong></li>
+<li><strong>List of Tables</strong></li>
+<li><strong>Chapter 1: Introduction</strong>
+<ul>
+<li>1.1 Introduction of the project</li>
+<li>1.2 Problem Statement</li>
+<li>1.3 Objectives of the project</li>
+<li>1.4 Learning from the project</li>
+</ul>
+</li>
+<li><strong>Chapter 2: Literature Review / Related Work</strong>
+<ul>
+<li>2.1 Related studies or Existing Systems</li>
+</ul>
+</li>
+<li><strong>Chapter 3: Methodology</strong>
+<ul>
+<li>3.1 System/Model Architecture</li>
+<li>3.2 Dataset/ Data Collection</li>
+<li>3.3 Tools and Technologies Used</li>
+<li>3.4 Algorithms/Techniques Implemented</li>
+</ul>
+</li>
+<li><strong>Chapter 4: Implementation</strong>
+<ul>
+<li>4.1 System Design</li>
+<li>4.2 Module Description</li>
+<li>4.3 Flowcharts/ Diagrams</li>
+<li>4.4 Development Process (Frontend and Backend)</li>
+</ul>
+</li>
+<li><strong>Chapter 5: Results and Discussion</strong>
+<ul>
+<li>5.1 Experimental Setup</li>
+<li>5.2 Evaluation Metrics</li>
+<li>5.3 Results Analysis</li>
+</ul>
+</li>
+<li><strong>Chapter 6: Conclusion and Future Work</strong>
+<ul>
+<li>6.1 Conclusion</li>
+<li>6.2 Limitations</li>
+<li>6.3 Future Scope</li>
+</ul>
+</li>
+<li><strong>References</strong></li>
+</ul>
+<hr />
+<div class="page-break"></div>
+<h2>LIST OF FIGURES</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Figure No.</th>
+<th style="text-align:left">Figure Title</th>
+<th style="text-align:left">Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Figure 3.1</strong></td>
+<td style="text-align:left">High-Level System Architecture of AI-Based Driver Drowsiness Detection</td>
+<td style="text-align:left">Section 3.1</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 3.2</strong></td>
+<td style="text-align:left">Geometric Landmark Topologies for Ocular (EAR) and Oral (MAR) Analysis</td>
+<td style="text-align:left">Section 3.4</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 3.3</strong></td>
+<td style="text-align:left">Head Pose Estimation via Perspective-n-Point (<code>solvePnP</code>) and Classification Regions</td>
+<td style="text-align:left">Section 3.4</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 4.1</strong></td>
+<td style="text-align:left">Modular Software Architecture and Runtime Orchestration</td>
+<td style="text-align:left">Section 4.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 4.2</strong></td>
+<td style="text-align:left">Finite State Machine for Blink Detection and Micro-Sleep Classification</td>
+<td style="text-align:left">Section 4.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 5.1</strong></td>
+<td style="text-align:left">Recorded Driving Session Telemetry (<code>data/history.csv</code>, Nov 2026)</td>
+<td style="text-align:left">Section 5.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Figure 5.2</strong></td>
+<td style="text-align:left">Multi-Factor Fatigue Weighting and Temporal Debounce Response</td>
+<td style="text-align:left">Section 5.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>LIST OF TABLES</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Table No.</th>
+<th style="text-align:left">Table Title</th>
+<th style="text-align:left">Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Table 2.1</strong></td>
+<td style="text-align:left">Comparative Evaluation of Existing and Proposed Fatigue Detection Methodologies</td>
+<td style="text-align:left">Section 2.1</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Table 3.1</strong></td>
+<td style="text-align:left">Software Stack and Environment Specifications (Verified Setup)</td>
+<td style="text-align:left">Section 3.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Table 3.2</strong></td>
+<td style="text-align:left">MediaPipe Face Mesh Landmark Index Mapping for Ocular, Oral, and Pose Pipelines</td>
+<td style="text-align:left">Section 3.4</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Table 4.1</strong></td>
+<td style="text-align:left">Modular Software Architecture and File Inventory</td>
+<td style="text-align:left">Section 4.2</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Table 5.1</strong></td>
+<td style="text-align:left">Empirical Driving Session Telemetry Recorded in <code>data/history.csv</code></td>
+<td style="text-align:left">Section 5.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Table 5.2</strong></td>
+<td style="text-align:left">Verified CPU Inference Throughput and State-Machine Validation Summary</td>
+<td style="text-align:left">Section 5.3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 1: INTRODUCTION</h1>
+<h2>1.1 Introduction of the Project</h2>
+<p>Road traffic safety remains a critical global engineering and public health challenge. According to the World Health Organization (WHO), road traffic crashes cause approximately 1.19 million fatalities annually worldwide, with driver fatigue, drowsiness, and sustained inattention recognized as primary contributing factors in 20% to 30% of severe highway collisions. Drowsiness progressively degrades cognitive vigilance, impairs psychomotor coordination, narrows peripheral awareness, and severely delays emergency braking reaction times. At typical highway cruising speeds of 100 km/h (approximately 27.8 m/s), a brief 2-second <strong>micro-sleep</strong> episode causes the vehicle to travel more than 55 meters completely unguided.</p>
+<p>Conventional automotive safety mechanisms—such as seatbelts, airbags, and anti-lock braking systems (ABS)—are predominantly passive or reactive safeguards that mitigate injury after loss of control has already begun. Modern Intelligent Transportation Systems (ITS) increasingly emphasize <strong>active, preventive driver-assistance monitoring</strong> capable of identifying physiological signs of exhaustion before a collision occurs. The <strong>AI-Based Driver Drowsiness Detection System</strong> developed in this capstone project provides a real-time, non-intrusive, computer-vision-driven safety solution using a standard webcam and CPU-based deep learning inference.</p>
+<p>By extracting 478 three-dimensional facial landmarks via Google's MediaPipe Face Mesh and evaluating geometric ratios—specifically the <strong>Eye Aspect Ratio (EAR)</strong> and <strong>Mouth Aspect Ratio (MAR)</strong>—alongside 3D <strong>Head Pose Estimation (<code>solvePnP</code>)</strong>, the system detects prolonged eye closure, frequent yawning, and head nodding in real time. These signals are fused into a continuous <strong>Multi-Factor Fatigue Score (0% to 100%)</strong> that drives a real-time OpenCV Heads-Up Display (HUD), an asynchronous Pygame auditory siren, persistent CSV session logging, and an interactive Streamlit web analytics dashboard.</p>
+<h2>1.2 Problem Statement</h2>
+<p>Existing approaches to driver fatigue detection exhibit substantial practical, ergonomic, and economic barriers that limit widespread adoption in consumer and commercial vehicles:</p>
+<ul>
+<li><strong>Intrusive Physiological Sensing:</strong> Biomedical techniques based on Electroencephalography (EEG), Electrocardiography (ECG), or Electrooculography (EOG) require electrodes or wearable bands in direct skin contact. Drivers experience physical discomfort during extended trips, making continuous deployment impractical.</li>
+<li><strong>Delayed Vehicular Telemetry:</strong> Chassis-level systems that monitor steering wheel micro-corrections or lane departure detect fatigue indirectly and often trigger warnings only after the vehicle has already drifted across lane markings.</li>
+<li><strong>High Hardware and GPU Cost:</strong> End-to-end deep video architectures such as 3D Convolutional Neural Networks (3D-CNNs) or Vision Transformers require dedicated GPU accelerators, increasing hardware cost and thermal load for edge deployment.</li>
+<li><strong>False-Positive Alarm Fatigue:</strong> Naive threshold-based vision detectors frequently mistake natural eye blinks (100–400 ms) or ordinary speech for drowsiness, causing driver annoyance and manual disabling of the alert system.</li>
+</ul>
+<p>Therefore, there is a clear engineering need for a <strong>non-intrusive, scale-invariant, explainable, and computationally lightweight</strong> drowsiness detection system that executes reliably in real time on standard CPU hardware.</p>
+<h2>1.3 Objectives of the Project</h2>
+<p>The primary objective of this project is to design, implement, and validate a modular, real-time AI-based driver drowsiness monitoring system using Python, OpenCV, MediaPipe, NumPy, Pygame, Pandas, and Streamlit. The specific technical objectives are:</p>
+<ul>
+<li><strong>Real-Time Video Acquisition:</strong> Interface with a standard USB/integrated webcam via OpenCV DirectShow capture with horizontal mirror orientation for natural in-cabin alignment.</li>
+<li><strong>Dense 3D Facial Mesh Extraction:</strong> Deploy MediaPipe Face Mesh with refined iris/eye contours (478 3D landmarks) on standard CPU hardware using the TensorFlow Lite XNNPACK delegate.</li>
+<li><strong>Scale-Invariant Ocular Analysis:</strong> Compute the 6-point Eye Aspect Ratio (EAR) for both eyes to measure eyelid openness reliably regardless of driver-to-camera distance.</li>
+<li><strong>Debounced Blink vs. Micro-Sleep Classification:</strong> Implement temporal finite-state machines that count natural blinks (2–12 closed frames) separately from warning states ($\ge 10$ frames) and critical micro-sleep events ($\ge 20$ frames).</li>
+<li><strong>Yawning &amp; Head Kinematics Monitoring:</strong> Measure the 8-point Mouth Aspect Ratio (MAR &gt; 0.55 for $\ge 15$ frames) to distinguish yawning from speech, and estimate 3D head Pitch, Yaw, and Roll via <code>cv2.solvePnP</code> to detect nodding (Pitch &lt; $-15^\circ$) and distraction ($|\text{Yaw}| &gt; 28^\circ$).</li>
+<li><strong>Multi-Factor Fatigue Scoring &amp; Multimodal Alerts:</strong> Combine ocular closure, yawning frequency, and head pose into a 0–100% fatigue index, triggering an asynchronous non-blocking Pygame 880 Hz audio siren and flashing HUD banners.</li>
+<li><strong>Telemetry Persistence &amp; Web Analytics:</strong> Log session summaries automatically to CSV (<code>data/history.csv</code>) and provide an interactive Streamlit web dashboard with real-time sensitivity sliders and historical trend visualizations.</li>
+</ul>
+<h2>1.4 Learning from the Project</h2>
+<p>Completing this project under the B.Tech Robotics &amp; Artificial Intelligence curriculum provided hands-on engineering experience across multiple domains:</p>
+<ul>
+<li><strong>Computer Vision &amp; Camera Pipelines:</strong> Mastered real-time frame acquisition, BGR-to-RGB color conversion, memory writeable-flag optimization, and custom Heads-Up Display (HUD) alpha-blending overlays in OpenCV.</li>
+<li><strong>Geometric AI &amp; Landmark Processing:</strong> Applied deep neural landmark inference (MediaPipe Face Mesh) in tandem with deterministic Euclidean distance ratios (EAR, MAR) and 3D-to-2D perspective projection (<code>solvePnP</code> with Rodrigues rotation decomposition).</li>
+<li><strong>Temporal State-Machine Design:</strong> Designed hysteresis and debounce mechanisms to eliminate single-frame sensor jitter and prevent repeated alert inflation during continuous micro-sleep episodes.</li>
+<li><strong>Concurrent Audio Execution:</strong> Integrated Pygame's SDL-based mixer to stream emergency alarms asynchronously on a background audio thread without blocking or dropping video frames.</li>
+<li><strong>Full-Stack Python Software Engineering:</strong> Structured a 12-file modular codebase with clean functional boundaries, persistent Pandas CSV storage, and a reactive Streamlit analytics interface.</li>
+</ul>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 2: LITERATURE REVIEW / RELATED WORK</h1>
+<h2>2.1 Related Studies and Existing Systems</h2>
+<p>Research on automated operator fatigue detection spans biomedical engineering, automotive ergonomics, and computer vision. Existing methodologies can be categorized into three principal paradigms:</p>
+<h3>1. Physiological Signal-Based Systems</h3>
+<p>Biomedical studies by Lal and Craig (2001) established that transitions from alertness to drowsiness produce measurable shifts in Electroencephalogram (EEG) spectral power, notably increases in low-frequency theta and delta activity alongside decreases in beta waves. Complementary studies employ Electrocardiography (ECG) to track Heart Rate Variability (HRV) and Electrooculography (EOG) to record corneo-retinal potentials associated with slow eye movements. Although clinically sensitive to early drowsiness onset, these techniques require physical electrodes on the driver's scalp, face, or chest, making them intrusive, sensitive to road vibration artifacts, and unsuitable for everyday consumer adoption.</p>
+<h3>2. Vehicle Dynamics and Behavioral Telemetry Systems</h3>
+<p>Commercial automotive platforms—such as Mercedes-Benz Attention Assist and Volvo Driver Alert Control—infer fatigue from chassis telemetry, including steering wheel angle reversal rate, lane-keeping variance, and pedal modulation patterns. Because these systems rely entirely on existing vehicle bus sensors, they are completely non-intrusive. However, vehicular dynamics are lagging indicators: on straight highways, a drowsy driver can experience micro-sleep for several seconds before lateral lane drift occurs, and crosswinds or rough pavement can trigger false alarms.</p>
+<h3>3. Computer Vision and Deep Learning Systems</h3>
+<p>Camera-based monitoring offers direct, non-contact observation of the driver's face. Classical computer vision pipelines pioneered by Viola and Jones (2001) utilized Haar-like feature cascades for face and eye localization, which struggled significantly under head rotation, uneven lighting, and eyeglasses. Soukupová and Čech (2016) introduced the Eye Aspect Ratio (EAR), demonstrating that a simple normalized ratio of vertical-to-horizontal eyelid landmark distances reliably captures blinks while remaining invariant to head-to-camera distance. Subsequent datasets such as YawDD (Abtahi et al., 2014) and NTHU-DDD (Weng et al., 2016) catalyzed end-to-end 3D-CNN and CNN-LSTM classifiers; however, heavy spatiotemporal networks demand GPU acceleration and behave as opaque black boxes.</p>
+<p>With the advent of lightweight real-time perception frameworks such as Google MediaPipe (Lugaresi et al., 2019), dense 3D facial landmark regression can now execute at high frame rates on standard CPUs. The present project bridges modern deep landmark inference with interpretable geometric metrics (EAR, MAR) and 3D head kinematics (<code>solvePnP</code>), combining high responsiveness with zero specialized hardware cost.</p>
+<h3>Table 2.1: Comparative Evaluation of Existing and Proposed Fatigue Detection Methodologies</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Evaluation Criterion</th>
+<th style="text-align:left">Physiological (EEG / ECG)</th>
+<th style="text-align:left">Vehicle Telemetry (Steering / Lane)</th>
+<th style="text-align:left">End-to-End 3D-CNN</th>
+<th style="text-align:left">Proposed MediaPipe + Geometric System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Intrusiveness</strong></td>
+<td style="text-align:left">High (body-worn electrodes)</td>
+<td style="text-align:left">None (chassis sensors)</td>
+<td style="text-align:left">None (camera-based)</td>
+<td style="text-align:left"><strong>None (standard webcam)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Hardware Cost</strong></td>
+<td style="text-align:left">High (biomedical hardware)</td>
+<td style="text-align:left">High (OEM bus integration)</td>
+<td style="text-align:left">High (dedicated GPU)</td>
+<td style="text-align:left"><strong>Very Low (standard CPU)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Detection Timing</strong></td>
+<td style="text-align:left">Early (bio-electric shift)</td>
+<td style="text-align:left">Late (post-drift reaction)</td>
+<td style="text-align:left">Real-time on GPU</td>
+<td style="text-align:left"><strong>Real-time on CPU (&gt;30 FPS budget)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>False-Alarm Control</strong></td>
+<td style="text-align:left">Moderate (motion artifacts)</td>
+<td style="text-align:left">Low (road/wind noise)</td>
+<td style="text-align:left">Moderate</td>
+<td style="text-align:left"><strong>High (temporal state machines)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Interpretability</strong></td>
+<td style="text-align:left">High (clinical bands)</td>
+<td style="text-align:left">Low (indirect proxy)</td>
+<td style="text-align:left">Low (black-box weights)</td>
+<td style="text-align:left"><strong>High (explicit EAR, MAR, Pitch/Yaw)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 3: METHODOLOGY</h1>
+<h2>3.1 System / Model Architecture</h2>
+<p>The system is architected as a modular, real-time feed-forward computer vision and behavioral inference pipeline. Each incoming frame from the webcam undergoes mirror flipping and BGR-to-RGB color conversion before being passed to MediaPipe Face Mesh, which regresses 478 normalized 3D facial landmarks. When a driver's face is detected, three parallel feature-extraction pipelines compute ocular closure (EAR), oral expansion (MAR), and 3D head orientation (Pitch, Yaw, Roll). These features feed into temporal state machines and a Multi-Factor Fatigue Score module that drives visual HUD alerts, non-blocking Pygame audio alarms, CSV telemetry logging, and the Streamlit web interface.</p>
+<p><img src="assets/report_figures/fig3_1_architecture.png" alt="Figure 3.1: High-Level System Architecture" />
+<em>Figure 3.1: High-Level System Architecture of AI-Based Driver Drowsiness Detection.</em></p>
+<h2>3.2 Dataset / Data Collection</h2>
+<p>Unlike black-box image classifiers that require retraining across thousands of labeled bitmaps, the proposed architecture leverages Google MediaPipe's pre-trained 3D Face Mesh model paired with deterministic geometric ratios (EAR, MAR) and anthropometric 3D-2D perspective projection. Validation and threshold calibration incorporate two pillars:</p>
+<ul>
+<li><strong>Literature Reference Benchmarks:</strong> Standard thresholds for eye closure (EAR &lt; 0.22) and yawning (MAR &gt; 0.55) are grounded in established facial landmark benchmarks including the NTHU Drowsiness Dataset and YawDD (Yawning Detection Dataset) baselines.</li>
+<li><strong>Live In-Cabin Session Telemetry:</strong> Real-time webcam test sessions were executed and automatically recorded via <code>modules/data_logger.py</code> into <code>data/history.csv</code>, capturing session duration, blink counts, yawn counts, critical drowsiness alerts, peak fatigue scores, and overall safety status across five distinct test runs conducted in November 2026.</li>
+</ul>
+<h2>3.3 Tools and Technologies Used</h2>
+<p>All software dependencies are pinned in <code>requirements.txt</code> and verified using <code>verify_setup.py</code> on Python 3.11.0 (64-bit Windows) to ensure deterministic, conflict-free execution.</p>
+<h3>Table 3.1: Software Stack and Environment Specifications (Verified Setup)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Component</th>
+<th style="text-align:left">Library / Version</th>
+<th style="text-align:left">Role in System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Runtime Environment</strong></td>
+<td style="text-align:left">Python 3.11.0</td>
+<td style="text-align:left">Core execution runtime with verified binary wheel compatibility</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Computer Vision Engine</strong></td>
+<td style="text-align:left"><code>opencv-python</code> 4.11.0.86</td>
+<td style="text-align:left">DirectShow webcam capture, <code>solvePnP</code> kinematics, HUD overlay</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Facial Landmark AI</strong></td>
+<td style="text-align:left"><code>mediapipe</code> 0.10.14</td>
+<td style="text-align:left">478-point 3D Face Mesh inference via TFLite XNNPACK CPU delegate</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Numerical Algebra</strong></td>
+<td style="text-align:left"><code>numpy</code> 1.26.4</td>
+<td style="text-align:left">Vectorized Euclidean norms, 3D model matrices, intrinsic calibration</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Serialization Binding</strong></td>
+<td style="text-align:left"><code>protobuf</code> 4.25.9</td>
+<td style="text-align:left">Binary message serialization required by MediaPipe 0.10.14</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Audio Alert Engine</strong></td>
+<td style="text-align:left"><code>pygame</code> 2.6.1 (SDL 2.28.4)</td>
+<td style="text-align:left">Asynchronous background mixer playing 880 Hz WAV alarm loop</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Telemetry &amp; Persistence</strong></td>
+<td style="text-align:left"><code>pandas</code> 2.3.3</td>
+<td style="text-align:left">Structured DataFrame construction and CSV append logging</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Web Analytics Portal</strong></td>
+<td style="text-align:left"><code>streamlit</code> 1.35.0</td>
+<td style="text-align:left">Interactive browser GUI, threshold sliders, and trip history charts</td>
+</tr>
+</tbody>
+</table>
+<h2>3.4 Algorithms and Techniques Implemented</h2>
+<h3>3.4.1 Eye Aspect Ratio (EAR) Algorithm</h3>
+<p>Following Soukupová and Čech (2016), six boundary landmarks are extracted around each eye contour. Vertical distances across the upper and lower eyelids are normalized against twice the horizontal eye corner width:</p>
+<pre><code class="language-text">EAR     = ( ||P2 - P6|| + ||P3 - P5|| ) / ( 2 * ||P1 - P4|| )
+EAR_avg = ( EAR_Left + EAR_Right ) / 2
+</code></pre>
+<p>Because both numerator and denominator scale proportionally with driver-to-camera distance, EAR is inherently scale-invariant. In <code>modules/eye_detection.py</code>, an average EAR below <code>EAR_THRESHOLD = 0.22</code> classifies the eyes as CLOSED. Averaging left and right EAR prevents false alarms caused by unilateral winking or partial side-glance occlusion.</p>
+<h3>3.4.2 Mouth Aspect Ratio (MAR) Algorithm</h3>
+<p>To identify yawning as an early indicator of driver fatigue, eight lip contour landmarks are isolated in <code>modules/yawn_detection.py</code>—two horizontal mouth corners (<code>61, 291</code>) and three vertical upper/lower lip pairs (<code>39–181</code>, <code>0–17</code>, <code>269–405</code>):</p>
+<pre><code class="language-text">MAR = ( ||P39 - P181|| + ||P0 - P17|| + ||P269 - P405|| ) / ( 2 * ||P61 - P291|| )
+</code></pre>
+<p>When MAR exceeds <code>MAR_THRESHOLD = 0.55</code> for at least <code>YAWN_CONSECUTIVE_FRAMES = 15</code> consecutive frames, the <code>YawnDetector</code> state machine registers an authentic yawn and increments <code>total_yawns</code> once per episode, effectively filtering out transient lip openings during speech.</p>
+<p><img src="assets/report_figures/fig3_2_ear_mar_geometry.png" alt="Figure 3.2: EAR and MAR Geometric Landmark Topologies" />
+<em>Figure 3.2: Geometric Landmark Topologies for Ocular (EAR) and Oral (MAR) Analysis.</em></p>
+<h3>3.4.3 Head Pose Estimation via Perspective-n-Point (<code>solvePnP</code>)</h3>
+<p>Head nodding and visual distraction away from the road are tracked in <code>modules/head_pose.py</code> by aligning a 6-point canonical 3D anthropometric facial model (Nose Tip, Chin, Left/Right Eye Outer Corners, Left/Right Mouth Corners) to their detected 2D pixel coordinates using OpenCV's iterative Levenberg-Marquardt solver (<code>cv2.solvePnP</code> with <code>SOLVEPNP_ITERATIVE</code>). An approximated pinhole camera intrinsic matrix <code>K</code> uses focal length <code>f = frame_width</code> and principal point <code>(frame_width/2, frame_height/2)</code> with zero distortion coefficients.</p>
+<p>The resulting rotation vector is converted to a 3x3 rotation matrix via <code>cv2.Rodrigues</code> and decomposed with <code>cv2.decomposeProjectionMatrix</code> into Euler angles: Pitch, Yaw, and Roll. Head posture is classified as <code>NODDING DOWN (DROWSY)</code> when Pitch &lt; $-15.0^\circ$, <code>HEAD TILTED UP</code> when Pitch &gt; $18.0^\circ$, <code>LOOKING AWAY (DISTRACTED)</code> when $|\text{Yaw}| &gt; 28.0^\circ$, and <code>FORWARD (FOCUSED)</code> otherwise.</p>
+<p><img src="assets/report_figures/fig3_3_head_pose.png" alt="Figure 3.3: Head Pose Estimation and Classification Regions" />
+<em>Figure 3.3: Head Pose Estimation via Perspective-n-Point (<code>solvePnP</code>) and Classification Regions.</em></p>
+<h3>3.4.4 Multi-Factor Fatigue Score Formulation</h3>
+<p>In <code>modules/fatigue_score.py</code>, <code>FatigueCalculator</code> fuses ocular, oral, and kinematic signals into a bounded 0% to 100% fatigue index:</p>
+<pre><code class="language-text">Fatigue Score = min( 100.0,  S_eye + S_yawn + S_head )
+S_eye  = 50.0 if is_drowsy else min(40.0, (closed_frames / 20.0) * 40.0)
+S_yawn = min(30.0, total_yawns * 10.0)
+S_head = 20.0 (Nodding) / 10.0 (Distracted) / 0.0 (Focused)
+</code></pre>
+<p>The resulting score is categorized into three operational bands: 0% to 35% as <strong>NORMAL</strong> (Green), 36% to 69% as <strong>WARNING</strong> (Yellow), and 70% to 100% as <strong>CRITICAL</strong> (Red).</p>
+<h3>Table 3.2: MediaPipe Face Mesh Landmark Index Mapping</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Anatomical Feature</th>
+<th style="text-align:left">MediaPipe Landmark Indices</th>
+<th style="text-align:left">Pipeline Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Right Eye (6-Point)</strong></td>
+<td style="text-align:left"><code>[33, 160, 158, 133, 153, 144]</code></td>
+<td style="text-align:left">EAR computation &amp; contour annotation</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Left Eye (6-Point)</strong></td>
+<td style="text-align:left"><code>[362, 385, 387, 263, 373, 380]</code></td>
+<td style="text-align:left">EAR computation &amp; contour annotation</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Mouth Contour (8-Point)</strong></td>
+<td style="text-align:left"><code>[61, 39, 0, 269, 291, 405, 17, 181]</code></td>
+<td style="text-align:left">MAR computation &amp; yawn tracking</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Canonical 3D Pose (6-Point)</strong></td>
+<td style="text-align:left"><code>[1, 152, 33, 263, 61, 291]</code></td>
+<td style="text-align:left"><code>solvePnP</code> Pitch, Yaw, Roll head pose estimation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 4: IMPLEMENTATION</h1>
+<h2>4.1 System Design</h2>
+<p>The software architecture follows strict modular separation of concerns. Every functional capability—video acquisition, landmark extraction, ocular/oral geometry, state tracking, head kinematics, fatigue scoring, audio alerting, CSV persistence, and web visualization—is encapsulated in an independent Python module under <code>modules/</code> or <code>dashboard/</code>. Both the standalone desktop runner (<code>main.py</code>) and the interactive web portal (<code>dashboard/interface.py</code>) import and orchestrate the exact same core detection modules, guaranteeing identical algorithmic behavior across deployment modes.</p>
+<h2>4.2 Module Description</h2>
+<h3>Table 4.1: Modular Software Architecture and File Inventory</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">File Path</th>
+<th style="text-align:left">Primary Classes / Functions</th>
+<th style="text-align:left">Core Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>modules/camera.py</code></td>
+<td style="text-align:left"><code>start_camera</code>, <code>get_frame</code>, <code>release_camera</code></td>
+<td style="text-align:left">DirectShow capture (<code>CAP_DSHOW</code>), mirror flip, safe hardware release</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/face_detection.py</code></td>
+<td style="text-align:left"><code>create_face_detector</code>, <code>detect_face_landmarks</code></td>
+<td style="text-align:left">MediaPipe 478-landmark FaceMesh initialization &amp; contour drawing</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/eye_detection.py</code></td>
+<td style="text-align:left"><code>extract_eye_landmarks</code>, <code>calculate_ear</code>, <code>get_eyes_ear</code></td>
+<td style="text-align:left">Normalized-to-pixel mapping &amp; scale-invariant EAR computation</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/blink_detection.py</code></td>
+<td style="text-align:left"><code>BlinkDetector</code></td>
+<td style="text-align:left">Finite state machine logging natural blinks (2–12 closed frames)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/drowsiness.py</code></td>
+<td style="text-align:left"><code>DrowsinessDetector</code>, <code>draw_drowsiness_alerts</code></td>
+<td style="text-align:left">WARNING ($\ge 10\text{f}$) &amp; CRITICAL ($\ge 20\text{f}$) classifier with alert debounce</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/yawn_detection.py</code></td>
+<td style="text-align:left"><code>calculate_mar</code>, <code>YawnDetector</code></td>
+<td style="text-align:left">8-point lip MAR ratio &amp; sustained yawn detector (MAR&gt;0.55, $\ge 15\text{f}$)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/head_pose.py</code></td>
+<td style="text-align:left"><code>estimate_head_pose</code></td>
+<td style="text-align:left">3D-2D <code>solvePnP</code> + Rodrigues Euler angle head nodding/distraction detector</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/fatigue_score.py</code></td>
+<td style="text-align:left"><code>FatigueCalculator</code></td>
+<td style="text-align:left">Weighted 0–100% multi-factor fatigue index &amp; severity classification</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/alarm.py</code></td>
+<td style="text-align:left"><code>AlarmManager</code></td>
+<td style="text-align:left">Non-blocking Pygame mixer looping <code>assets/alarm.wav</code> (880 Hz tone)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>modules/data_logger.py</code></td>
+<td style="text-align:left"><code>init_history_file</code>, <code>log_session_data</code>, <code>get_session_history</code></td>
+<td style="text-align:left">Pandas DataFrame serialization &amp; append logging to <code>data/history.csv</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>dashboard/interface.py</code></td>
+<td style="text-align:left">Streamlit Application</td>
+<td style="text-align:left">Live webcam monitor, threshold sliders, trip history table &amp; charts</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>main.py</code></td>
+<td style="text-align:left"><code>draw_hud</code>, <code>main</code></td>
+<td style="text-align:left">Master desktop loop, OpenCV HUD overlay, cleanup &amp; session summary</td>
+</tr>
+</tbody>
+</table>
+<p>Key implementation safeguards across the modules include: (1) marking <code>rgb_frame.flags.writeable = False</code> during MediaPipe inference to eliminate unnecessary buffer copies; (2) explicit division-by-zero guards in <code>calculate_ear</code> and <code>calculate_mar</code> when horizontal distance is zero; (3) debounce flags (<code>_alert_counted</code> in <code>DrowsinessDetector</code> and <code>_yawn_counted</code> in <code>YawnDetector</code>) ensuring each sustained event increments total counters exactly once; (4) automatic synthetic 880 Hz WAV synthesis inside <code>AlarmManager._generate_beep_file</code> if <code>assets/alarm.wav</code> is absent; and (5) a <code>try...finally</code> block in both <code>main.py</code> and <code>dashboard/interface.py</code> guaranteeing that alarms stop, camera handles release, and session logs persist even on unexpected interruption.</p>
+<h2>4.3 Flowcharts / Diagrams</h2>
+<p>Figure 4.1 illustrates the two-tier modular orchestration connecting <code>main.py</code> and <code>dashboard/interface.py</code> to the ten core modules and persistent data/audio assets. Figure 4.2 depicts the finite state machine differentiating natural human blinks (2–12 closed frames) from transient warnings (10–19 frames) and critical micro-sleep emergencies ($\ge 20$ frames).</p>
+<p><img src="assets/report_figures/fig4_1_module_pipeline.png" alt="Figure 4.1: Modular Software Architecture and Runtime Orchestration" />
+<em>Figure 4.1: Modular Software Architecture and Runtime Orchestration.</em></p>
+<p><img src="assets/report_figures/fig4_2_state_machine.png" alt="Figure 4.2: Finite State Machine for Blink Detection and Micro-Sleep Classification" />
+<em>Figure 4.2: Finite State Machine for Blink Detection and Micro-Sleep Classification.</em></p>
+<h2>4.4 Development Process (Frontend and Backend)</h2>
+<p>The system integrates two complementary user interfaces over a unified computer-vision backend:</p>
+<ul>
+<li><strong>Desktop OpenCV Heads-Up Display (<code>main.py</code>):</strong> Renders a semi-transparent dark telemetry panel (alpha-blended via <code>cv2.addWeighted</code>) in the upper-right corner showing elapsed session time, blinks, yawns, alert count, real-time EAR/MAR values, head state, and color-coded Fatigue Score, alongside a top-left FPS indicator and full-frame red/yellow border warnings.</li>
+<li><strong>Streamlit Interactive Web Dashboard (<code>dashboard/interface.py</code>):</strong> Provides a three-tab browser portal (<code>Live Monitor</code>, <code>Trip History &amp; Analytics</code>, and <code>System Architecture</code>) with sidebar sliders for live tuning of EAR threshold (0.15–0.32), MAR threshold (0.40–0.80), drowsiness frame limit (10–40 frames), and audio alarm enable/disable.</li>
+<li><strong>Asynchronous Audio Backend (<code>modules/alarm.py</code>):</strong> Initializes <code>pygame.mixer</code> at 44,100 Hz (16-bit stereo, 512-byte buffer) and executes <code>sound.play(loops=-1)</code> on a background SDL audio thread so siren playback introduces zero blocking delay to the OpenCV frame loop and stops immediately upon eye reopening or face loss.</li>
+</ul>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 5: RESULTS AND DISCUSSION</h1>
+<h2>5.1 Experimental Setup</h2>
+<p>The complete software pipeline was verified on Windows 11 (64-bit) using Python 3.11.0 with the pinned dependencies listed in Table 3.1. Environment integrity was validated with <code>verify_setup.py</code>, confirming OpenCV 4.11.0, MediaPipe 0.10.14 with TensorFlow Lite XNNPACK CPU delegate, NumPy 1.26.4, Pygame 2.6.1 (SDL 2.28.4), Pandas 2.3.3, Streamlit 1.35.0, and <code>assets/alarm.wav</code>. Live webcam monitoring sessions were executed using the integrated camera (<code>CAP_DSHOW</code>) and logged automatically to <code>data/history.csv</code>, complemented by deterministic CPU latency and state-machine verification benchmarks.</p>
+<h2>5.2 Evaluation Metrics</h2>
+<p>System behavior and computational efficiency were evaluated across three operational dimensions:</p>
+<ul>
+<li><strong>Inference Latency &amp; Throughput:</strong> Per-frame MediaPipe Face Mesh inference duration (ms) and maximum CPU frame throughput (FPS) at 640x480 resolution relative to a 30 FPS (33.3 ms/frame) real-time camera budget.</li>
+<li><strong>Temporal State-Machine Discrimination:</strong> Correct separation of natural blinks (2–12 frames below EAR = 0.22) from prolonged micro-sleep alerts ($\ge 20$ frames) and speech from sustained yawning (MAR &gt; 0.55 for $\ge 15$ frames).</li>
+<li><strong>Session-Level Behavioral Telemetry:</strong> End-to-end logging fidelity of blinks, yawns, debounced alert episodes, and peak multi-factor fatigue scores across live testing sessions stored in <code>data/history.csv</code>.</li>
+</ul>
+<h2>5.3 Results Analysis</h2>
+<p>Table 5.1 presents the five live monitoring sessions recorded in <code>data/history.csv</code> between November 9 and November 16, 2026, and Figure 5.1 visualizes event counts, peak fatigue scores, and monitoring durations across these sessions. In every critical session, prolonged eye closure and yawning triggers pushed the Multi-Factor Fatigue Score above the 70% threshold (ranging from 75.0% to 90.0%), activating both visual banners and the Pygame alert siren while logging summary metrics accurately upon exit.</p>
+<h3>Table 5.1: Empirical Driving Session Telemetry Recorded in <code>data/history.csv</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Session Timestamp</th>
+<th style="text-align:left">Duration (s)</th>
+<th style="text-align:left">Blinks</th>
+<th style="text-align:left">Yawns</th>
+<th style="text-align:left">Alerts</th>
+<th style="text-align:left">Max Fatigue (%)</th>
+<th style="text-align:left">Final Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>2026-11-09 11:16:18</strong></td>
+<td style="text-align:left">120.5</td>
+<td style="text-align:left">45</td>
+<td style="text-align:left">2</td>
+<td style="text-align:left">1</td>
+<td style="text-align:left">75.0%</td>
+<td style="text-align:left"><code>CRITICAL</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-11-09 11:20:53</strong></td>
+<td style="text-align:left">81.6</td>
+<td style="text-align:left">16</td>
+<td style="text-align:left">6</td>
+<td style="text-align:left">9</td>
+<td style="text-align:left">90.0%</td>
+<td style="text-align:left"><code>CRITICAL (DROWSY)</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-11-12 12:06:48</strong></td>
+<td style="text-align:left">29.6</td>
+<td style="text-align:left">6</td>
+<td style="text-align:left">3</td>
+<td style="text-align:left">4</td>
+<td style="text-align:left">80.0%</td>
+<td style="text-align:left"><code>CRITICAL (DROWSY)</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-11-15 16:15:46</strong></td>
+<td style="text-align:left">35.4</td>
+<td style="text-align:left">27</td>
+<td style="text-align:left">3</td>
+<td style="text-align:left">4</td>
+<td style="text-align:left">80.0%</td>
+<td style="text-align:left"><code>CRITICAL (DROWSY)</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-11-16 16:37:23</strong></td>
+<td style="text-align:left">23.5</td>
+<td style="text-align:left">5</td>
+<td style="text-align:left">1</td>
+<td style="text-align:left">4</td>
+<td style="text-align:left">80.0%</td>
+<td style="text-align:left"><code>CRITICAL (DROWSY)</code></td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/report_figures/fig5_1_session_telemetry.png" alt="Figure 5.1: Recorded Driving Session Telemetry" />
+<em>Figure 5.1: Recorded Driving Session Telemetry (<code>data/history.csv</code>, Nov 2026).</em></p>
+<p>To evaluate real-time feasibility and deterministic state transitions independently of camera hardware variability, a 50-frame CPU benchmark and synthetic sequence verification were executed on the production modules. As summarized in Table 5.2 and illustrated in Figure 5.2, MediaPipe Face Mesh with the TFLite XNNPACK CPU delegate averaged <strong>4.39 ms per 640x480 frame</strong> (<strong>228.0 FPS ceiling</strong>), consuming only ~13.2% of a 33.3 ms (30 FPS) frame budget. Furthermore, deterministic sequence testing confirmed zero false alarms during a 5-frame blink (EAR = 0.16), immediate critical alert activation during a 22-frame micro-sleep (EAR = 0.15), single-event yawn counting over a 16-frame yawn (MAR = 0.68), and an <strong>80.0% CRITICAL</strong> fatigue score when micro-sleep, yawning, and downward head nodding co-occur.</p>
+<p><img src="assets/report_figures/fig5_2_fatigue_model.png" alt="Figure 5.2: Multi-Factor Fatigue Weighting and Temporal Debounce Response" />
+<em>Figure 5.2: Multi-Factor Fatigue Weighting and Temporal Debounce Response.</em></p>
+<h3>Table 5.2: Verified CPU Inference Throughput and State-Machine Validation Summary</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Verification Test / Metric</th>
+<th style="text-align:left">Measured Result</th>
+<th style="text-align:left">Engineering Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>MediaPipe FaceMesh CPU Latency (640x480)</strong></td>
+<td style="text-align:left">4.39 ms / frame (50-run avg)</td>
+<td style="text-align:left">228.0 FPS throughput ceiling on CPU XNNPACK delegate</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Natural Blink Sequence (5 frames @ EAR=0.16)</strong></td>
+<td style="text-align:left">Blinks = 1, Alerts = 0</td>
+<td style="text-align:left">Filters normal blinks (2–12 frames) without false alarms</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Micro-Sleep Sequence (22 frames @ EAR=0.15)</strong></td>
+<td style="text-align:left">Blinks = 1, Alerts = 1</td>
+<td style="text-align:left">Triggers CRITICAL state at $\ge 20$ frames with debounce</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sustained Yawn Sequence (16 frames @ MAR=0.68)</strong></td>
+<td style="text-align:left">Yawns = 1</td>
+<td style="text-align:left">Distinguishes sustained yawns ($\ge 15$ frames) from speech</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Multi-Factor Fatigue Score (Normal vs. Critical)</strong></td>
+<td style="text-align:left">0.0% (NORMAL) vs. 80.0% (CRITICAL)</td>
+<td style="text-align:left">Combines Eye (50), Yawn (10), and Nodding (20) accurately</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="page-break"></div>
+<h1>CHAPTER 6: CONCLUSION AND FUTURE WORK</h1>
+<h2>6.1 Conclusion</h2>
+<p>This capstone project successfully designed, implemented, and verified an autonomous, non-intrusive <strong>AI-Based Driver Drowsiness Detection System</strong> suitable for standard CPU-equipped hardware. By integrating Google MediaPipe's 478-landmark 3D Face Mesh with scale-invariant geometric metrics—Eye Aspect Ratio (EAR), Mouth Aspect Ratio (MAR), and Perspective-n-Point (<code>solvePnP</code>) head pose estimation—the system continuously evaluates driver alertness through a weighted 0–100% Multi-Factor Fatigue Score.</p>
+<p>Temporal finite-state machines and debounce flags reliably separate natural blinks and speech from genuine micro-sleep and yawning episodes, while Pygame's asynchronous audio mixer delivers instantaneous 880 Hz emergency warnings without degrading video frame rates. Dual interfaces—an OpenCV HUD for real-time monitoring and a Streamlit web dashboard backed by Pandas CSV persistence—deliver a cohesive, practical driver-safety platform.</p>
+<h2>6.2 Limitations</h2>
+<p>During system design and testing, the following practical constraints were identified:</p>
+<ul>
+<li><strong>Visible-Spectrum Illumination Dependency:</strong> Standard RGB webcams rely on ambient visible light; performance degrades in unlit night cabins without auxiliary near-infrared illumination.</li>
+<li><strong>Opaque or Mirrored Eyewear:</strong> Dark sunglasses or heavy specular glare on lenses can obscure eyelid contours and prevent reliable EAR calculation, leaving only MAR and head pose operational.</li>
+<li><strong>Extreme Head Yaw ($&gt; 60^\circ$):</strong> Sharp lateral head turns during blind-spot checks can occlude one side of the face, temporarily interrupting landmark detection.</li>
+<li><strong>Pinhole Camera Approximation &amp; Non-Medical Scope:</strong> The <code>solvePnP</code> solver approximates focal length from frame width without intrinsic lens calibration, and the system serves purely as an assistive behavioral alert rather than a medical diagnostic device.</li>
+</ul>
+<h2>6.3 Future Scope</h2>
+<p>Several engineering extensions can transition this software prototype into an automotive-grade embedded safety module:</p>
+<ul>
+<li><strong>Near-Infrared (NIR) Night Vision Camera:</strong> Pairing an 850 nm or 940 nm IR-pass camera and LED illuminator enables reliable 24-hour cabin monitoring in total darkness without distracting the driver.</li>
+<li><strong>Dedicated Edge Hardware Deployment:</strong> Porting the Python/MediaPipe pipeline to embedded edge boards such as Raspberry Pi 5 or NVIDIA Jetson Orin Nano for standalone dashboard mounting.</li>
+<li><strong>Personalized Baseline Calibration:</strong> Adding an automated 10-second startup calibration routine to adapt EAR and MAR thresholds dynamically to each driver's resting facial geometry.</li>
+<li><strong>OBD-II / CAN Bus &amp; Cloud Fleet Telemetry:</strong> Integrating vehicle speed and steering telemetry from the OBD-II port alongside cellular MQTT notifications to alert fleet dispatchers during prolonged critical fatigue events.</li>
+</ul>
+<hr />
+<div class="page-break"></div>
+<h1>REFERENCES</h1>
+<ol>
+<li>T. Soukupová and J. Čech, “Real-Time Eye Blink Detection using Facial Landmarks,” in <em>Proceedings of the 21st Computer Vision Winter Workshop (CVWW)</em>, Rimske Toplice, Slovenia, Feb. 2016, pp. 1–8.</li>
+<li>C. Lugaresi, J. Tang, H. Nash, C. McClanahan, E. Uboweja, M. Hays, F. Zhang, C.-L. Wang, G. Liang, H. Nguyen, and M. Grundmann, “MediaPipe: A Framework for Building Perception Pipelines,” <em>arXiv preprint arXiv:1906.08172</em>, 2019.</li>
+<li>G. Bradski, “The OpenCV Library,” <em>Dr. Dobb's Journal of Software Tools</em>, vol. 25, no. 11, pp. 120–125, 2000.</li>
+<li>P. Viola and M. Jones, “Rapid Object Detection using a Boosted Cascade of Simple Features,” in <em>Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)</em>, Kauai, HI, USA, 2001, pp. I-511–I-518.</li>
+<li>S. K. L. Lal and A. Craig, “A critical review of the psychophysiology of driver fatigue,” <em>Biological Psychology</em>, vol. 55, no. 3, pp. 173–194, 2001.</li>
+<li>F. Abtahi, M. Omidyeganeh, S. Shirmohammadi, and B. Hariri, “YawDD: A Yawning Detection Dataset,” in <em>Proceedings of the 5th ACM Multimedia Systems Conference (MMSys)</em>, Singapore, 2014, pp. 24–28.</li>
+<li>C.-H. Weng, Y.-H. Lai, and S.-H. Lai, “Driver Drowsiness Detection via a Hierarchical Temporal Deep Framework,” in <em>Asian Conference on Computer Vision (ACCV)</em>, Taipei, Taiwan, 2016, pp. 117–133.</li>
+<li>World Health Organization (WHO), <em>Global Status Report on Road Safety 2023</em>, Geneva, Switzerland: World Health Organization, 2023.</li>
+<li>W. McKinney, “Data Structures for Statistical Computing in Python,” in <em>Proceedings of the 9th Python in Science Conference (SciPy)</em>, Austin, TX, USA, 2010, pp. 51–56.</li>
+<li>OpenCV Development Team, “Camera Calibration and 3D Reconstruction (<code>solvePnP</code>),” <em>OpenCV 4.x Documentation</em>, 2024.</li>
+</ol>
+
+</body>
+</html>
